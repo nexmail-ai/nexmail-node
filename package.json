@@ -1,0 +1,23 @@
+{
+  "name": "nexmail",
+  "version": "0.1.0",
+  "description": "The nexmail API for Node and TypeScript",
+  "license": "MIT",
+  "author": "NexMail, Inc.",
+  "homepage": "https://nexmail.ai",
+  "repository": { "type": "git", "url": "git+https://github.com/nexmail-ai/nexmail-node.git" },
+  "keywords": ["nexmail", "email", "push", "api"],
+  "type": "module",
+  "engines": { "node": ">=20.19" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./webhook": { "types": "./dist/webhook.d.ts", "default": "./dist/webhook.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "reference.md"],
+  "sideEffects": false,
+  "scripts": { "build": "rm -rf dist && tsc", "prepack": "npm run build" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^6.0.3" }
+}
